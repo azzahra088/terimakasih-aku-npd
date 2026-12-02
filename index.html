@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>TERIMA KASIH AKU — A Little Journey</title>
+<style>
+:root{--bd:#123458;--bm:#2c699a;--bs:#8ecae6;--yp:#ffe89e;--yw:#ffd166;--cr:#fffdf7;--pk:#ffcad4;--mt:#caffbf;--ik:#1b263b}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:var(--bd);background-image:radial-gradient(var(--bm) 2px,transparent 2px);background-size:24px 24px;font-family:system-ui,sans-serif;color:var(--ik);display:flex;justify-content:center;align-items:center;overflow:hidden}
+#app{width:100%;max-width:430px;height:100dvh;max-height:820px;background:var(--cr);border:4px solid var(--ik);box-shadow:7px 7px 0 var(--yw);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:460px){#app{height:92dvh;border-radius:20px}}
+.top{background:var(--bm);color:var(--cr);padding:8px 12px;border-bottom:4px solid var(--ik);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pill{background:var(--yp);color:var(--ik);font-weight:900;font-size:11px;padding:3px 8px;border:2px solid var(--ik);border-radius:6px;box-shadow:2px 2px 0 var(--ik)}
+.mbar{display:flex;align-items:center;gap:5px;background:rgba(255,253,247,.18);padding:3px 7px;border-radius:99px;border:2px solid var(--ik)}
+.mbtn{background:var(--yw);color:var(--ik);border:2px solid var(--ik);border-radius:99px;font-weight:800;font-size:11px;padding:2px 8px;cursor:pointer}
+#vol{width:52px;accent-color:var(--yw)}
+.scr{display:none;flex:1;flex-direction:column;padding:13px;overflow-y:auto;gap:10px}
+.scr.on{display:flex}
+.card{background:#fff;border:3px solid var(--ik);border-radius:16px;padding:12px;box-shadow:4px 4px 0 var(--bs);text-align:center}
+.cov{width:100%;aspect-ratio:16/10;border:3px solid var(--ik);border-radius:12px;overflow:hidden;margin-bottom:9px;background:var(--yp)}
+.cov img{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block}
+.rem{font-size:12px;font-weight:800;color:var(--bd);background:var(--yp);border:2px solid var(--ik);border-radius:10px;padding:7px 10px;margin:8px 0}
+.info-box{background:#f0f9ff;border:2px dashed var(--bm);border-radius:12px;padding:9px;font-size:12px;color:#1e293b;margin-bottom:10px;line-height:1.45}
+.btn{width:100%;background:var(--yw);color:var(--ik);border:3px solid var(--ik);border-radius:13px;padding:12px;font-size:14px;font-weight:900;box-shadow:3px 3px 0 var(--ik);cursor:pointer}
+.btn2{background:#fff;color:var(--ik);border:3px solid var(--ik);border-radius:11px;padding:7px 11px;font-size:12px;font-weight:800;box-shadow:3px 3px 0 var(--ik);cursor:pointer}
+.btn:active,.btn2:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ik)}
+.citem{background:#fff;border:3px solid var(--ik);border-radius:15px;padding:9px;display:flex;align-items:center;gap:11px;box-shadow:4px 4px 0 var(--bm);cursor:pointer;text-align:left}
+.av{width:70px;height:70px;border:3px solid var(--ik);border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--yp);box-shadow:2px 2px 0 var(--ik)}
+.av img{width:205%;height:205%;max-width:none;object-fit:cover;object-position:100% 0%;transform:translate(-49%,0);display:block}
+.hud{display:flex;justify-content:space-between;align-items:center;background:var(--yp);border:3px solid var(--ik);border-radius:12px;padding:7px 11px;box-shadow:3px 3px 0 var(--ik);font-size:12px;font-weight:800}
+.pw{width:100%;height:11px;background:#fff;border:2px solid var(--ik);border-radius:99px;overflow:hidden}
+.pf{height:100%;width:14%;background:linear-gradient(90deg,var(--bs),var(--yw),var(--pk));transition:width .4s}
+#stg{flex:1;border:3px solid var(--ik);border-radius:16px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px;transition:background .9s,color .7s;touch-action:manipulation}
+.s0{background:linear-gradient(180deg,#cfe8ff,#fff3b0)}.s1{background:linear-gradient(180deg,#8ecae6,#ffe89e)}.s2{background:linear-gradient(180deg,#ffd6a5,#ffadad)}.s3{background:linear-gradient(180deg,#bde0fe,#cdb4db)}.s4{background:linear-gradient(180deg,#caffbf,#fffdf7)}.s5{background:linear-gradient(180deg,#9bf6ff,#fdffb6)}.s6{background:linear-gradient(180deg,#123458,#3d5a80 55%,#f4a261);color:var(--cr)}
+.shd{background:rgba(255,253,247,.92);color:var(--ik);border:2px solid var(--ik);border-radius:11px;padding:7px 9px;text-align:center;box-shadow:2px 2px 0 var(--ik);z-index:4}
+.dock{display:flex;align-items:center;gap:9px;background:rgba(255,253,247,.92);color:var(--ik);border:2px solid var(--ik);border-radius:13px;padding:6px 9px;box-shadow:2px 2px 0 var(--ik);z-index:4}
+.dock .av{width:48px;height:48px;border-radius:9px}
+.star{position:absolute;font-size:30px;cursor:pointer;z-index:5;padding:5px;animation:pop 2.3s forwards}
+@keyframes pop{0%{transform:scale(.4) translateY(12px);opacity:0}20%{transform:scale(1.08);opacity:1}85%{opacity:1}100%{transform:scale(.6) translateY(-24px);opacity:0}}
+.pop10{position:absolute;font-weight:900;font-size:13px;background:var(--yp);border:2px solid var(--ik);border-radius:8px;padding:2px 6px;pointer-events:none;z-index:7;animation:up .6s forwards}
+@keyframes up{to{opacity:0;transform:translateY(-28px) scale(1.1)}}
+.endc{background:linear-gradient(180deg,#123458,#274c77);color:var(--cr);border:4px solid var(--ik);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:6px 6px 0 var(--yw);display:flex;flex-direction:column;align-items:center;gap:11px}
+.qbox{background:rgba(255,253,247,.12);border:2px solid var(--yp);border-radius:13px;padding:14px 10px;font-size:14px;font-weight:800;line-height:1.65;color:var(--yp)}
+</style>
+</head>
+<body>
+<audio id="bgm" src="music.mp3" preload="auto" loop></audio>
+<div id="app">
+  <div class="top">
+    <span class="pill">★ NPD JOURNEY</span>
+    <div class="mbar">
+      <button class="mbtn" id="mbtn" onclick="toggleM()">▶ PLAY MUSIC</button>
+      <input id="vol" type="range" min="0" max="1" step="0.05" value="0.8" oninput="bgm.volume=this.value">
+    </div>
+  </div>
+
+  <!-- PROMO PAGE -->
+  <div id="sPromo" class="scr on" style="justify-content:center">
+    <div class="card">
+      <div class="cov"><img src="cover.jpg" alt="NPD"></div>
+      <div style="font-size:11px;font-weight:900;color:var(--bm);letter-spacing:.6px">NPD (NEW PUSAT DUNIA)</div>
+      <h1 style="margin:3px 0 2px;font-size:20px;font-weight:900;color:var(--bd)">TERIMA KASIH AKU</h1>
+      <div class="rem">A little reminder to appreciate yourself ♡</div>
+      <div class="info-box">
+        🎧 Jangan lupa dengarkan lagu <b>"Terima Kasih Aku"</b> dari <b>NPD (New Pusat Dunia)</b> sambil menemani perjalananmu di mini-game ini ya!
+      </div>
+      <button class="btn" onclick="playAndGo('sSel')">PLAY THE GAME ▶</button>
+    </div>
+  </div>
+
+  <!-- PILIH KARAKTER -->
+  <div id="sSel" class="scr">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <button class="btn2" onclick="go('sPromo')">← Promo</button>
+      <b style="font-size:13px;color:var(--bd)">PILIH KARAKTER</b>
+    </div>
+    <div class="citem" onclick="pickC('mario')"><div class="av"><img src="mario.jpg" alt="Mario Caesar"></div><div><div style="font-size:10px;font-weight:800;background:var(--pk);display:inline-block;padding:1px 6px;border:1.5px solid var(--ik);border-radius:5px">01</div><div style="font-weight:900;font-size:15px;color:var(--bd)">Mario Caesar</div><div style="font-size:11px;color:#475569">Tenang & hangat menemani langkahmu.</div></div></div>
+    <div class="citem" onclick="pickC('niky')"><div class="av"><img src="niky.jpg" alt="Niky Putra"></div><div><div style="font-size:10px;font-weight:800;background:var(--yp);display:inline-block;padding:1px 6px;border:1.5px solid var(--ik);border-radius:5px">02</div><div style="font-weight:900;font-size:15px;color:var(--bd)">Niky Putra</div><div style="font-size:11px;color:#475569">Semangat menjalani padatnya hari.</div></div></div>
+    <div class="citem" onclick="pickC('kev')"><div class="av"><img src="kev.jpg" alt="Luqman Hakim (Kev)"></div><div><div style="font-size:10px;font-weight:800;background:var(--bs);display:inline-block;padding:1px 6px;border:1.5px solid var(--ik);border-radius:5px">03</div><div style="font-weight:900;font-size:15px;color:var(--bd)">Luqman Hakim (Kev)</div><div style="font-size:11px;color:#475569">Ceria bikin perjalanan terasa ringan.</div></div></div>
+  </div>
+
+  <!-- GAMEPLAY -->
+  <div id="sPlay" class="scr">
+    <div class="hud">
+      <button class="btn2" style="padding:3px 8px" onclick="stopRun();go('sPromo')">🏠</button>
+      <span>BABAK <b id="bNum">1</b>/7</span>
+      <span>SKOR: <b id="scV">0</b> ⭐</span>
+    </div>
+    <div class="pw"><div class="pf" id="pBar"></div></div>
+    <div id="stg" class="s0">
+      <div class="shd">
+        <div id="bTtl" style="font-size:10px;font-weight:900;color:var(--bm)">1. INTRO</div>
+        <div id="bTxt" style="font-size:12px;font-weight:700;margin-top:2px">Alarm berbunyi, bangun tidur di kamar.</div>
+      </div>
+      <div style="text-align:center;font-size:11px;font-weight:800;pointer-events:none">✨ Ketuk bintang & objek yang muncul! ✨</div>
+      <div class="dock">
+        <div class="av"><img id="pAv" src="mario.jpg" alt="Karakter"></div>
+        <div style="flex:1;text-align:left"><div id="pNm" style="font-weight:900;font-size:13px;color:var(--bd)">Mario Caesar</div><div id="pSay" style="font-size:11px;color:#334155">Pelan-pelan aja ya.</div></div>
+        <button class="btn2" style="padding:5px 9px;font-size:11px" onclick="nextB()">Lanjut ⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENDING -->
+  <div id="sEnd" class="scr" style="justify-content:center">
+    <div class="endc">
+      <div class="av" style="width:78px;height:78px;border-color:var(--yw)"><img id="eAv" src="mario.jpg" alt="Karakter"></div>
+      <div style="font-size:11px;font-weight:800;background:var(--yw);color:var(--ik);padding:3px 10px;border-radius:99px;border:2px solid var(--ik)">SELESAI • SKOR <span id="eSc">0</span> ⭐</div>
+      <div class="qbox">HEY, AKU.<br>TERIMA KASIH SUDAH BERTAHAN SEJAUH INI.<br>YOU DID GREAT.<br>THANK YOU FOR ME ♡</div>
+      <div style="display:flex;gap:8px;width:100%">
+        <button class="btn2" style="flex:1" onclick="go('sPromo')">🏠 Awal</button>
+        <button class="btn" style="flex:1;padding:10px" onclick="startJ()">🔄 Ulangi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BABAK=[
+  ["s0","1. INTRO","Alarm berbunyi, bangun tidur di kamar.","Pagi! Kumpulin bintang paginya dulu.",["⏰","⭐","🛏️"]],
+  ["s1","2. MORNING","Bersiap menjalani hari.","Siap melangkah, kamu keren!",["👕","⭐","🎒"]],
+  ["s2","3. TRAFFIC","Melewati jalanan kota yang macet.","Macet boleh, sabarmu lebih luas.",["🚗","⭐","🚦"]],
+  ["s3","4. BUSY DAY","Menghadapi pekerjaan & kesibukan.","Satu per satu beres kok!",["💻","⭐","📝"]],
+  ["s4","5. BREAK TIME","Menikmati waktu istirahat.","Istirahat dulu, tarik napas.",["☕","⭐","🍰"]],
+  ["s5","6. RUNNING","Berlari pagi di taman.","Lepas penat bareng angin taman.",["👟","⭐","🌿"]],
+  ["s6","7. FINAL","Langit senja & malam berbintang.","Terima kasih sudah bertahan sejauh ini.",["🌟","✨","🌙"]]
+];
+const CHARS={mario:{n:"Mario Caesar",f:"mario.jpg"},niky:{n:"Niky Putra",f:"niky.jpg"},kev:{n:"Luqman Hakim (Kev)",f:"kev.jpg"}};
+const bgm=document.getElementById("bgm"),mbtn=document.getElementById("mbtn");
+let idxB=0,sc=0,spT=null,bT=null,run=false;
+
+function toggleM(){if(bgm.paused)bgm.play().then(()=>mbtn.textContent="⏸ PAUSE").catch(()=>{});else{bgm.pause();mbtn.textContent="▶ PLAY MUSIC";}}
+function playAndGo(id){if(bgm.paused)bgm.play().then(()=>mbtn.textContent="⏸ PAUSE").catch(()=>{});go(id);}
+function go(id){document.querySelectorAll(".scr").forEach(s=>s.classList.remove("on"));document.getElementById(id).classList.add("on");}
+function pickC(k){const c=CHARS[k];pAv.src=c.f;eAv.src=c.f;pNm.textContent=c.n;startJ();}
+function stopRun(){run=false;clearInterval(spT);clearInterval(bT);document.querySelectorAll(".star").forEach(e=>e.remove());}
+function startJ(){stopRun();sc=0;idxB=0;run=true;scV.textContent=0;go("sPlay");setB(0);spT=setInterval(()=>run&&spawnS(),850);bT=setInterval(()=>{if(!run)return;idxB<6?setB(idxB+1):endJ();},8500);}
+function setB(i){idxB=i;const d=BABAK[i];stg.className=d[0];bNum.textContent=i+1;bTtl.textContent=d[1];bTxt.textContent=d[2];pSay.textContent=d[3];pBar.style.width=((i+1)/7*100)+"%";spawnS();}
+function nextB(){if(run)(idxB<6?setB(idxB+1):endJ());}
+function spawnS(){
+  const pool=BABAK[idxB][4],el=document.createElement("div");
+  el.className="star";el.textContent=pool[Math.floor(Math.random()*pool.length)];
+  const x=Math.floor(14+Math.random()*Math.max(30,stg.clientWidth-70));
+  const y=Math.floor(88+Math.random()*Math.max(90,stg.clientHeight-200));
+  el.style.left=x+"px";el.style.top=y+"px";
+  el.addEventListener("pointerdown",ev=>{
+    ev.stopPropagation();if(!el.parentNode)return;
+    sc+=10;scV.textContent=sc;
+    const b=document.createElement("div");b.className="pop10";b.textContent="+10 ⭐";
+    b.style.left=x+"px";b.style.top=y+"px";stg.appendChild(b);
+    setTimeout(()=>b.remove(),600);el.remove();
+  },{once:true});
+  stg.appendChild(el);setTimeout(()=>el.remove(),2250);
+}
+function endJ(){stopRun();eSc.textContent=sc;go("sEnd");}
+</script>
+</body>
+  </html>
+  
